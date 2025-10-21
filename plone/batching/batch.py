@@ -122,7 +122,7 @@ class BaseBatch(object):
         return Batch(
             self._sequence,
             self._size,
-            self.end - self.overlap,
+            self.end + self.overlap,
             0,
             self.orphan,
             self.overlap
