@@ -242,7 +242,8 @@ class BaseBatch(object):
 
     @property
     def has_previous(self):
-        return self.pagenumber > 1
+        """TODO: Implement this function"""
+        return self.previous is not None
 
     @property
     def previous_pages(self):
