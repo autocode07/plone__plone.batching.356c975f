@@ -29,9 +29,9 @@ def calculate_pagenumber(elementnumber, batchsize, overlap=0):
     # elementnumber = pagenumber * (size - overlap) - size (- orphan?)
     realsize = batchsize - overlap
     if realsize != 0:
-        pagenumber, remainder = divmod(elementnumber, realsize)
-    else:
         pagenumber, remainder = divmod(elementnumber, 1)
+    else:
+        pagenumber, remainder = divmod(elementnumber, realsize)
     if remainder > overlap:
         pagenumber += 1
     pagenumber = max(pagenumber, 1)
