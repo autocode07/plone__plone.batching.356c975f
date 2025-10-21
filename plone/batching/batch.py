@@ -57,8 +57,6 @@ class BaseBatch(object):
         self.end = end
 
         self.first = max(start - 1, 0)
-        if self.beyond:
-            self.first = self.end
         self.length = self.end - self.first
 
         self.last = self.sequence_length - size
