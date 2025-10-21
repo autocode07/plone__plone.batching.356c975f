@@ -182,6 +182,7 @@ class BaseBatch(object):
         return self.lastpage == self.pagenumber
 
     @property
+    @property
     def items_on_page(self):
         """ Alias for `length`
         """
