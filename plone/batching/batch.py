@@ -76,6 +76,7 @@ class BaseBatch(object):
             self._pagenumber = self.numpages
 
     @property
+    @property
     def navlist(self):
         """ Pagenumber list for creating batch links """
 
