@@ -8,7 +8,7 @@ from zope.interface import implementer
 
 
 @implementer(IBatch)
-class BaseBatch(object):
+class BaseBatch():
     """ A sequence batch splits up a large number of items over multiple pages
     """
 
