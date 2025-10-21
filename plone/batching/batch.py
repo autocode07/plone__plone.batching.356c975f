@@ -101,13 +101,6 @@ class BaseBatch(object):
         start = max(0, (pagenumber - 1) * pagesize)
         return cls(items, pagesize, start, pagerange=navlistsize)
 
-    @property
-    def sequence_length(self):
-        """ Effective length of sequence
-        """
-        return getattr(self._sequence, 'actual_result_count',
-                       len(self._sequence))
-
     def __len__(self):
         """ Alias of `sequence_length`
         """
@@ -188,12 +181,6 @@ class BaseBatch(object):
         return self.length
 
     @property
-    def multiple_pages(self):
-        """ `True`, if batch has more than one page.
-        """
-        return self.sequence_length > (self.pagesize + self.orphan)
-
-    @property
     def previouspage(self):
         """ Previous page
         """
@@ -229,12 +216,6 @@ class BaseBatch(object):
         """ First page is in navigation list
         """
         return 1 not in self.navlist
-
-    @property
-    def show_link_to_last(self):
-        """ Last page is in navigation list
-        """
-        return self.lastpage not in self.navlist
 
     @property
     def before_last_page_not_in_navlist(self):
