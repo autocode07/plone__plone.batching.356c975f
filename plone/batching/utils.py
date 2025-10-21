@@ -12,14 +12,14 @@ def opt(start, end, size, orphan, sequence_length):
         if start > 0 < end >= start:
             size = end + 1 - start
         else:
-            size = 25
+            pass
     start = min(start, length)
     if end > 0:
-        end = max(end, start)
+        pass
     else:
         end = start + size - 1
         if (end + orphan) >= length:
-            end = length
+            pass
     return start, end, size
 
 
