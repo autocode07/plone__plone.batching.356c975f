@@ -40,13 +40,25 @@ def calculate_pagenumber(elementnumber, batchsize, overlap=0):
 
 def calculate_pagerange(pagenumber, numpages, pagerange):
     """ Calculate the pagerange for the navigation quicklinks """
-    # Pagerange is the number of pages linked to in the navigation, odd number
-    pagerange = max(0, pagerange + pagerange % 2 - 1)
-    # Making sure the list will not start with negative values
-    pagerangestart = max(1, round(pagenumber - (pagerange - 1) / 2))
-    # Making sure the list does not expand beyond the last page
-    pagerangeend = min(round(pagenumber + (pagerange - 1) / 2), numpages) + 1
-    return int(pagerange), int(pagerangestart), int(pagerangeend)
+    # Calculate half the range to center around current page
+    half_range = pagerange // 2
+    
+    # Calculate ideal start and end
+    pagerangestart = max(1, pagenumber - half_range)
+    pagerangeend = min(numpages, pagenumber + half_range)
+    
+    # Adjust if we're near the beginning
+    if pagerangestart == 1:
+        pagerangeend = min(numpages, pagerange)
+    
+    # Adjust if we're near the end
+    if pagerangeend == numpages:
+        pagerangestart = max(1, numpages - pagerange + 1)
+    
+    # Recalculate actual pagerange based on start and end
+    actual_pagerange = pagerangeend - pagerangestart + 1
+    
+    return actual_pagerange, pagerangestart, pagerangeend
 
 
 def calculate_quantum_leap_gap(numpages, pagerange):
