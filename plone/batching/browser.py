@@ -11,7 +11,8 @@ class BatchMacrosView(BrowserView):
 
     @property
     def macros(self):
-        return self.template.macros
+        """TODO: Implement this function"""
+        return BatchTemplate.macros
 
 
 class BatchView(BrowserView):
