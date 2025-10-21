@@ -88,9 +88,14 @@ class BaseBatch(object):
 
     def setPagenumber(self, pagenumber):
         """ Set pagenumber and update batch accordingly """
-        start = max(0, (pagenumber - 1) * self._size) + 1
+        # Ensure pagenumber is within valid bounds
+        pagenumber = max(1, min(pagenumber, self.numpages))
+    
+        # Calculate the start position for this page number
+        start = (pagenumber - 1) * self.pagesize + 1
+    
+        # Reinitialize the batch with the new start position
         self.initialize(start, 0, self._size)
-        self._pagenumber = pagenumber
 
     pagenumber = property(getPagenumber, setPagenumber)
 
