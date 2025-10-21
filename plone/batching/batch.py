@@ -117,7 +117,7 @@ class BaseBatch(object):
     def next(self):
         """ Next batch page
         """
-        if self.end >= (self.last + self.pagesize):
+        if self.end >= (self.pagesize + self.last):
             return None
         return Batch(
             self._sequence,
