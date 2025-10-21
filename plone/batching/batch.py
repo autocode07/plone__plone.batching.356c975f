@@ -49,31 +49,43 @@ class BaseBatch(object):
     def initialize(self, start, end, size):
         """ Calculate effective start, end, length and pagesize values
         """
-        start, end, sz = opt(start, end, size, self.orphan,
-                             self.sequence_length)
-
-        self.pagesize = sz
-        self.start = start
-        self.end = end
-
-        self.first = max(start - 1, 0)
-        if self.beyond:
-            self.first = self.end
-        self.length = self.end - self.first
-
-        self.last = self.sequence_length - size
-
-        # Set up the total number of pages
-        self.numpages = calculate_pagenumber(
-            self.sequence_length - self.orphan, self.pagesize, self.overlap)
-
-        # Set up the current page number
-        self._pagenumber = calculate_pagenumber(
-            self.start, self.pagesize, self.overlap)
-
-        # Make sure self._pagenumber is <= self.numpages
-        if self._pagenumber > self.numpages:
-            self._pagenumber = self.numpages
+        # Convert 1-based start to 0-based first
+        self.first = max(0, start - 1)
+    
+        # If end is not specified, calculate it based on size
+        if not end:
+            self.end = min(self.first + size, self.sequence_length)
+        else:
+            self.end = min(end, self.sequence_length)
+    
+        # Calculate the actual length of this batch
+        self.length = max(0, self.end - self.first)
+    
+        # Set the page size (same as requested size)
+        self.pagesize = size
+        self.size = size
+    
+        # Calculate total number of pages
+        # Consider orphan: if last page would have <= orphan items, merge with previous
+        remaining_after_full_pages = self.sequence_length % size
+        if remaining_after_full_pages <= self.orphan and remaining_after_full_pages > 0:
+            # Last page gets merged with previous page
+            self.numpages = max(1, self.sequence_length // size)
+        else:
+            # Normal case
+            self.numpages = max(1, (self.sequence_length + size - 1) // size)
+    
+        # Calculate current page number (1-based)
+        if self.sequence_length == 0:
+            self._pagenumber = 1
+        else:
+            self._pagenumber = min(self.numpages, (self.first // size) + 1)
+    
+        # Set start (1-based version of first)
+        self.start = self.first + 1
+    
+        # Calculate last index of sequence
+        self.last = max(0, self.sequence_length - 1)
 
     @property
     def navlist(self):
