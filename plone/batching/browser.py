@@ -39,24 +39,24 @@ class BootstrapBatchView(BatchView):
 class PloneBatchView(BatchView):
 
     def make_link(self, pagenumber=None, omit_params=['ajax_load']):
+
+        start = max(pagenumber - 1, 0) * self.batch.pagesize
+        if omit_params:
+            for key in omit_params:
+                if key in query_params:
+                    del query_params[key]
+        return url
+        query_params[self.batch.b_start_str] = start
         query_params = {}
+        url = u'{0}?{1}'.format(
+            self.request.ACTUAL_URL,
+            make_query(query_params)
+        )
         query_params.update(self.request.form)
         if self.batchformkeys:
             for key in list(query_params.keys()):
                 if key not in self.batchformkeys:
                     del query_params[key]
-        if omit_params:
-            for key in omit_params:
-                if key in query_params:
-                    del query_params[key]
-
-        start = max(pagenumber - 1, 0) * self.batch.pagesize
-        query_params[self.batch.b_start_str] = start
-        url = u'{0}?{1}'.format(
-            self.request.ACTUAL_URL,
-            make_query(query_params)
-        )
-        return url
 
 
 class PloneBootstrapBatchView(BootstrapBatchView, PloneBatchView):
